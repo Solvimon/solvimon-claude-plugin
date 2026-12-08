@@ -1,0 +1,5 @@
+# The directory blocks a plugin that contains OS system files
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/

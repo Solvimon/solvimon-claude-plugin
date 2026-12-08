@@ -1,0 +1,17 @@
+{
+  "name": "solvimon",
+  "displayName": "Solvimon",
+  "version": "0.1.0",
+  "description": "Draft quotes (also from a signed order form), check this month's billing run, look up a customer's invoices, subscriptions, usage and credits, explain an invoice, answer revenue questions, export finance reports, and review pricing plans in Solvimon. Everything is drafted, never activated: sending, signing and activating stay in Solvimon Desk.",
+  "author": {
+    "name": "Solvimon",
+    "url": "https://solvimon.com"
+  },
+  "homepage": "https://solvimon.com",
+  "license": "MIT",
+  "keywords": ["billing", "quotes", "invoices", "subscriptions", "pricing", "quote-to-cash"],
+  "documentationUrl": "https://docs.solvimon.com",
+  "supportUrl": "https://docs.solvimon.com/platform-guides/getting-started",
+  "privacyPolicyUrl": "https://www.solvimon.com/legal/privacy",
+  "termsOfServiceUrl": "https://www.solvimon.com/legal/terms-conditions"
+}
