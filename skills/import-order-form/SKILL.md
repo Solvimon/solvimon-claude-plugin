@@ -1,6 +1,6 @@
 ---
 name: import-order-form
-description: Turn a SIGNED order form or contract (a PDF the user shares) into a DRAFT Solvimon quote that matches it, reconciled line by line against Solvimon's own prices, terms and totals, with the contract's clauses as the quote text and the signed PDF attached. Use when the user shares a signed order form, signed contract or closed deal and wants it in Solvimon. For a quote that isn't signed yet, use draft-quote.
+description: Turn a SIGNED order form or contract (a PDF the user shares) into a DRAFT Solvimon quote that matches it, reconciled line by line against Solvimon's own prices, terms and totals, with the contract's clauses as the quote text and the signed PDF attached. Use when the user shares a signed order form, signed contract or closed-won deal and wants it in Solvimon for quote-to-cash. For a quote that isn't signed yet, use draft-quote.
 ---
 
 # Import a signed order form
@@ -42,16 +42,9 @@ must offer the contract's currency and billing period.
 
 ## 4. Get the signed PDF to Solvimon
 
-`import_order_form` attaches the signed PDF on apply. Pick the first option that works where you are running:
-
-- The PDF is already uploaded in Solvimon Desk: pass `{"document_id":"docu_..."}`.
-- You can send the file's bytes to Solvimon yourself: call `import_order_form` with only the document's name and size
-  in bytes, for example `{"document":{"name":"order-form.pdf","size":48213}}`. It writes nothing and returns
-  `upload_id` and `upload_url`. Within 15 minutes, send the PDF's bytes unchanged as the body of an HTTP PUT request to
-  that `upload_url`, then pass `{"upload_id":"upl_..."}`.
-- The PDF has an https link: pass `{"url":"https://..."}`.
-
-If none works, ask the user to upload the PDF in Solvimon Desk and give you its document id.
+`import_order_form` attaches the signed PDF on apply, from a document that is already in Solvimon Desk. Ask the user
+to upload the signed PDF to the customer in Solvimon Desk and give you its document id (it starts with `docu_`), then
+pass `{"document_id":"docu_..."}`.
 
 ## 5. Validate and reconcile
 
