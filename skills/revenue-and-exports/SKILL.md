@@ -10,7 +10,7 @@ The user's own instructions come first: answer the question they asked, for the 
 Two tools, for two kinds of question:
 
 - **A number or a trend** ("how did revenue develop this year?"): `analytics`, which returns aggregated rows.
-- **A file** ("give me September's invoice lines"): `get_reports`, which returns a download link, not rows.
+- **A file** ("give me September's invoice lines"): `get_reports`, which returns a link to the file, not rows.
 
 ## 1. Numbers with analytics
 

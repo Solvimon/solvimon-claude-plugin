@@ -45,9 +45,10 @@ must offer the contract's currency and billing period.
 `import_order_form` attaches the signed PDF on apply. Pick the first option that works where you are running:
 
 - The PDF is already uploaded in Solvimon Desk: pass `{"document_id":"docu_..."}`.
-- You have a shell that can reach Solvimon: call `import_order_form` with only `{"document":{"name":"order-form.pdf","size":<bytes>}}`.
-  It writes nothing and returns `upload_id` and `upload_url`. Upload the file within 15 minutes with
-  `curl --fail-with-body -T order-form.pdf '<upload_url>'`, then pass `{"upload_id":"upl_..."}`.
+- You can send the file's bytes to Solvimon yourself: call `import_order_form` with only the document's name and size
+  in bytes, for example `{"document":{"name":"order-form.pdf","size":48213}}`. It writes nothing and returns
+  `upload_id` and `upload_url`. Within 15 minutes, send the PDF's bytes unchanged as the body of an HTTP PUT request to
+  that `upload_url`, then pass `{"upload_id":"upl_..."}`.
 - The PDF has an https link: pass `{"url":"https://..."}`.
 
 If none works, ask the user to upload the PDF in Solvimon Desk and give you its document id.
