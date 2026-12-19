@@ -1,7 +1,7 @@
 {
   "name": "solvimon",
   "displayName": "Solvimon",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Usage-based billing, metering and quote-to-cash for SaaS and AI companies. Draft quotes (CPQ), including from a signed order form; review the monthly billing run; look up a customer's invoices, subscriptions, usage, credits and wallets; explain an invoice; answer revenue, MRR and ARR questions; export finance reports; and review pricing plans in Solvimon. Everything is drafted, never activated: sending, signing and activating stay in Solvimon Desk.",
   "author": {
     "name": "Solvimon",

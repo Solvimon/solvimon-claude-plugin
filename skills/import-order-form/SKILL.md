@@ -1,6 +1,6 @@
 ---
 name: import-order-form
-description: Turn a SIGNED order form or contract (a PDF the user shares) into a DRAFT Solvimon quote that matches it, reconciled line by line against Solvimon's own prices, terms and totals, with the contract's clauses as the quote text and the signed PDF attached. Use when the user shares a signed order form, signed contract or closed-won deal and wants it in Solvimon for quote-to-cash. For a quote that isn't signed yet, use draft-quote.
+description: Turn a SIGNED order form or contract (a PDF the user shares) into a DRAFT Solvimon quote that matches it, reconciled line by line against Solvimon's own prices, terms and totals, with the contract's clauses as the quote text and the signed PDF attached. Use when the user shares a signed order form, signed contract or closed deal and wants it in Solvimon. For a quote that isn't signed yet, use draft-quote.
 ---
 
 # Import a signed order form
