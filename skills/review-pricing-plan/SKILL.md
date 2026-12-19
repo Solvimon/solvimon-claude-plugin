@@ -1,6 +1,6 @@
 ---
 name: review-pricing-plan
-description: Review a Solvimon pricing plan, its versions, prices, billing periods, currencies, add-ons and products, and point out what looks wrong or unusual. Use when the user asks to review, check, explain or compare a pricing plan or plan version.
+description: Review a Solvimon pricing plan (usage-based, tiered, seat, flat-fee or credit-based pricing), its versions, prices, billing periods, currencies, add-ons and products, and point out what looks wrong or unusual. Use when the user asks to review, check, explain or compare a pricing plan, rate card or plan version.
 ---
 
 # Review a pricing plan

@@ -1,6 +1,6 @@
 ---
 name: explain-invoice
-description: Explain a Solvimon invoice line by line, trace usage to the invoice it was billed on, find who changed a subscription, customer or invoice and when, and check whether an invoice email or reminder went out. Use when the user asks why an invoice is higher or lower than expected, why usage is missing from an invoice, who changed something, or whether a customer was sent an invoice or reminder.
+description: Explain a Solvimon invoice line by line (usage-based charges, tiers, fees, credits and discounts), trace metered usage to the invoice it was billed on, find who changed a subscription, customer or invoice and when, and check whether an invoice email or reminder went out. Use when the user asks why an invoice or bill is higher or lower than expected, why usage is missing from an invoice, who changed something, or whether a customer was sent an invoice or reminder.
 ---
 
 # Explain an invoice

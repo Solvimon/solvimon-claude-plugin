@@ -1,6 +1,6 @@
 ---
 name: revenue-and-exports
-description: Answer revenue questions from Solvimon's analytics (revenue by product, plan, currency or month, invoiced MRR and ARR, churn and customer movement, usage, deferred and recognised revenue) and produce finance exports (invoice lines, tax, revenue recognition, e-invoicing, metering) as a file. Use when the user asks how revenue or MRR developed, which products or customers drive revenue, or wants a report or export file for a period.
+description: Answer revenue questions from Solvimon's analytics (revenue by product, plan, currency or month, invoiced MRR and ARR, churn, expansion and customer movement, usage-based revenue, deferred and recognised revenue) and produce finance exports (invoice lines, tax, revenue recognition, e-invoicing, metering) as a file. Use when the user asks how revenue, MRR or ARR developed, which products or customers drive revenue, or wants a finance report or export file for a period.
 ---
 
 # Revenue and exports

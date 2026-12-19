@@ -1,6 +1,6 @@
 ---
 name: usage-and-credits
-description: Check a Solvimon customer's usage against their usage limits, their prepaid credit balance, the grants behind it and whether auto top-up will fire. Use when the user asks whether a customer is near or over a cap, which customers crossed a threshold, how many credits a customer has left, why credits dropped or expired, or whether a wallet will top up.
+description: Check a Solvimon customer's metered usage against their usage limits, their prepaid credit or wallet balance, the grants behind it and whether auto top-up will fire. Use when the user asks whether a customer is near or over a cap or quota, which customers crossed a threshold, how many credits a customer has left, why credits dropped or expired, or whether a wallet will top up.
 ---
 
 # Check usage and credits

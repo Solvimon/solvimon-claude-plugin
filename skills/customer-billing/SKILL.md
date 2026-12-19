@@ -1,6 +1,6 @@
 ---
 name: customer-billing
-description: Look up a Solvimon customer's invoices (open, overdue, paid, upcoming), payments and subscriptions (plan, status, billing period, next invoice). Use when the user asks what a customer owes, was invoiced, paid, is subscribed to or will be billed.
+description: Look up a Solvimon customer's invoices (open, overdue, paid, upcoming), payments, accounts receivable and subscriptions (plan, status, billing period, next invoice). Use when the user asks what a customer owes, was invoiced, paid, is subscribed to or will be billed, or which invoices are overdue.
 ---
 
 # Look up a customer's billing
