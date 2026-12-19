@@ -1,6 +1,6 @@
 ---
 name: draft-quote
-description: Draft a Solvimon quote for a customer on a pricing plan (start date, contract term, payment term, discounts, negotiated prices, a ramp, or an upgrade of a running subscription), check it, create it as a DRAFT, finalize it once the user confirms, and hand it over to Solvimon Desk. Use when the user asks to draft, prepare, build, change or finalize a quote or proposal. For a contract that is already signed, use import-order-form instead.
+description: Draft a Solvimon quote (CPQ) for a customer on a pricing plan (start date, contract term, payment term, discounts, negotiated prices, committed spend, a ramp, or an upgrade or expansion of a running subscription), check it, create it as a DRAFT, finalize it once the user confirms, and hand it over to Solvimon Desk. Use when the user asks to draft, prepare, build, price, change or finalize a quote, proposal or deal. For a contract that is already signed, use import-order-form instead.
 ---
 
 # Draft a quote

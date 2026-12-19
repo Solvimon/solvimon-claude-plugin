@@ -1,6 +1,6 @@
 ---
 name: billing-run-review
-description: Check the health of a Solvimon monthly billing run (what is on track, at risk or still outstanding, revenue at risk, timeliness, variances against last month, delivery and collections) and, before a bulk finalize, whether it is safe to finalize now and what would be skipped. Use when the user asks how this month's billing or invoicing is going, what is blocking it, what changed against last month, or whether to finalize the invoices.
+description: Check the health of a Solvimon monthly billing run or invoicing cycle (what is on track, at risk or still outstanding, revenue at risk, timeliness, variances against last month, delivery and collections) and, before a bulk finalize, whether it is safe to finalize now and what would be skipped. Use when the user asks how this month's billing, invoicing or month-end close is going, what is blocking it, what changed against last month, or whether to finalize the invoices.
 ---
 
 # Review the billing run
