@@ -1,0 +1,225 @@
+{
+  "should_trigger": [
+    {
+      "prompt": "Set up Solvimon",
+      "skill": "init"
+    },
+    {
+      "prompt": "Which Solvimon environment am I on right now?",
+      "skill": "init"
+    },
+    {
+      "prompt": "Switch me to the test sandbox",
+      "skill": "init"
+    },
+    {
+      "prompt": "I just installed the Solvimon plugin, what now?",
+      "skill": "init"
+    },
+    {
+      "prompt": "Make the sandbox my default in Solvimon",
+      "skill": "init"
+    },
+    {
+      "prompt": "Forget my Solvimon setup",
+      "skill": "init"
+    },
+    {
+      "prompt": "How is December's billing run going?",
+      "skill": "billing-run-review"
+    },
+    {
+      "prompt": "Can I finalize the invoices now?",
+      "skill": "billing-run-review"
+    },
+    {
+      "prompt": "Make me a month-end billing dashboard",
+      "skill": "billing-run-review"
+    },
+    {
+      "prompt": "What does Acme owe us?",
+      "skill": "customer-billing"
+    },
+    {
+      "prompt": "Which invoices are overdue?",
+      "skill": "customer-billing"
+    },
+    {
+      "prompt": "When is Acme's next invoice?",
+      "skill": "customer-billing"
+    },
+    {
+      "prompt": "Why is Acme's October invoice so much higher?",
+      "skill": "explain-invoice"
+    },
+    {
+      "prompt": "Who changed Acme's subscription last week?",
+      "skill": "explain-invoice"
+    },
+    {
+      "prompt": "Did Lighthouse get their invoice email?",
+      "skill": "explain-invoice"
+    },
+    {
+      "prompt": "How did ARR develop this year?",
+      "skill": "revenue-and-exports"
+    },
+    {
+      "prompt": "Give me September's invoice lines as a CSV",
+      "skill": "revenue-and-exports"
+    },
+    {
+      "prompt": "Which products drive most of our revenue?",
+      "skill": "revenue-and-exports"
+    },
+    {
+      "prompt": "How many credits does Acme have left?",
+      "skill": "usage-and-credits"
+    },
+    {
+      "prompt": "Which customers are over 80% of their limit?",
+      "skill": "usage-and-credits"
+    },
+    {
+      "prompt": "Will Acme's wallet top up by itself?",
+      "skill": "usage-and-credits"
+    },
+    {
+      "prompt": "Draft a quote for Acme on Growth from 1 January",
+      "skill": "draft-quote"
+    },
+    {
+      "prompt": "Give Acme 20% off year one, then list price",
+      "skill": "draft-quote"
+    },
+    {
+      "prompt": "Finalize the Acme quote",
+      "skill": "draft-quote"
+    },
+    {
+      "prompt": "Here is the signed order form for Lighthouse, put it in Solvimon",
+      "skill": "import-order-form"
+    },
+    {
+      "prompt": "This contract is signed, get it ready for billing",
+      "skill": "import-order-form"
+    },
+    {
+      "prompt": "Prepare me for the Acme renewal",
+      "skill": "review-customer"
+    },
+    {
+      "prompt": "Is Acme at risk?",
+      "skill": "review-customer"
+    },
+    {
+      "prompt": "Which contracts renew next quarter?",
+      "skill": "review-customer"
+    },
+    {
+      "prompt": "Here is our pricing page, how would we set this up in Solvimon?",
+      "skill": "design-pricing"
+    },
+    {
+      "prompt": "Should we use credits or plain usage for our AI feature?",
+      "skill": "design-pricing"
+    },
+    {
+      "prompt": "Can Solvimon handle a price per model and region?",
+      "skill": "design-pricing"
+    },
+    {
+      "prompt": "Check our Growth plan for mistakes",
+      "skill": "review-pricing-plan"
+    },
+    {
+      "prompt": "Compare version 3 and 4 of the Enterprise plan",
+      "skill": "review-pricing-plan"
+    },
+    {
+      "prompt": "Add usage metering to our Node app with Solvimon",
+      "skill": "build-with-solvimon"
+    },
+    {
+      "prompt": "Which Solvimon endpoint creates a subscription?",
+      "skill": "build-with-solvimon"
+    },
+    {
+      "prompt": "Review our Solvimon webhook handler",
+      "skill": "build-with-solvimon"
+    },
+    {
+      "prompt": "Our Solvimon webhooks stopped arriving",
+      "skill": "troubleshoot-solvimon"
+    },
+    {
+      "prompt": "Why aren't invoices reaching Xero?",
+      "skill": "troubleshoot-solvimon"
+    },
+    {
+      "prompt": "I get RESOURCE_NOT_FOUND when I send events",
+      "skill": "troubleshoot-solvimon"
+    },
+    {
+      "prompt": "Move us off Stripe Billing",
+      "skill": "migrate-to-solvimon"
+    },
+    {
+      "prompt": "We use Metronome today, what would switching involve?",
+      "skill": "migrate-to-solvimon"
+    },
+    {
+      "prompt": "Compare Solvimon's previews with last month's Stripe invoices",
+      "skill": "migrate-to-solvimon"
+    }
+  ],
+  "easily_confused": [
+    {
+      "prompt": "Is Acme's bill overdue?",
+      "skill": "customer-billing",
+      "not": "explain-invoice"
+    },
+    {
+      "prompt": "Why is Acme's bill so high?",
+      "skill": "explain-invoice",
+      "not": "customer-billing"
+    },
+    {
+      "prompt": "Why didn't last night's usage get billed? The API returned 201.",
+      "skill": "troubleshoot-solvimon",
+      "not": "explain-invoice"
+    },
+    {
+      "prompt": "How is Acme doing overall?",
+      "skill": "review-customer",
+      "not": "customer-billing"
+    },
+    {
+      "prompt": "How would we price seats plus usage?",
+      "skill": "design-pricing",
+      "not": "review-pricing-plan"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Compare Solvimon and Chargebee as employers",
+      "why": "About the company, not the product"
+    },
+    {
+      "prompt": "Fix the state bug in this React settings page",
+      "why": "Billing is not involved"
+    },
+    {
+      "prompt": "Refund this Stripe payment",
+      "why": "A Stripe action, not a move to Solvimon"
+    },
+    {
+      "prompt": "Review this order form before we sign it",
+      "why": "Contract review of an unsigned document, not an import"
+    },
+    {
+      "prompt": "Should we raise our prices next year?",
+      "why": "Price level strategy, not how to set pricing up"
+    }
+  ]
+}

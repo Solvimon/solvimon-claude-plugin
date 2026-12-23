@@ -1,61 +1,101 @@
 # Solvimon for Claude
 
-Solvimon is a billing and metering platform covering quote-to-cash: CPQ, subscriptions, usage metering, invoicing,
-payments and e-invoicing. This plugin connects Claude to your Solvimon account and adds skills for the work finance
-and sales teams do in it most: drafting quotes, turning a signed order form into a quote, checking the monthly billing
-run, answering what a customer owes, and reviewing pricing plans.
+This plugin connects Claude to your Solvimon account. Solvimon is a billing and metering platform.
 
-The plugin works in Claude (chat), Cowork and Claude Code.
+The plugin has skills for finance, sales and developers. It operates in Claude (chat), Cowork and Claude Code.
 
-## What it does
+## Start
 
-| Skill | Use it to |
-|---|---|
-| `draft-quote` | Draft a quote for a customer on one of your pricing plans: start date, term, payment term, discounts, negotiated prices, ramps and upgrades. It checks the quote before anything is written and finalizes it only when you confirm. |
-| `import-order-form` | Turn a signed order form or contract into a draft quote that matches it, reconciled line by line against Solvimon's own numbers, with the signed PDF attached. |
-| `billing-run-review` | See how this month's billing run is going, what is still outstanding, and whether it is safe to bulk-finalize. |
-| `customer-billing` | Look up a customer's invoices (open, overdue, paid, upcoming) and subscriptions. |
-| `review-pricing-plan` | Review a pricing plan's versions, prices, billing periods and currencies, and flag what looks wrong. |
-| `usage-and-credits` | Check a customer's usage against their limits, their credits remaining, why credits dropped, and whether auto top-up will fire. |
-| `explain-invoice` | Explain an invoice line by line, trace usage to the invoice it landed on, see who changed what, and check whether an invoice email or reminder went out. |
-| `revenue-and-exports` | Answer revenue and invoiced-MRR questions from Solvimon analytics, and produce finance exports (invoice lines, tax, revenue recognition) as a file. |
+1. Install the plugin.
+2. Sign in to Solvimon when Claude tells you to.
+3. Run `init`, or type "Set up Solvimon".
 
-Ask in your own words, for example "Draft a quote for Acme on our Growth plan starting 1 January", "Here is the signed
-order form for Lighthouse, put it in Solvimon", "How is November's billing run going?", "How many credits does Acme
-have left?", "Why is Acme's October invoice so much higher?" or "Give me September's invoice lines as a CSV".
+`init` finds your role, your platform and the correct environment (live or test). This step is optional. The other skills
+also find the platform and the environment.
 
-## What it connects to
+`init` can save these settings. Then you do not have to set them again. In Claude Code, it saves them in your personal
+`~/.claude/CLAUDE.md` file. In Claude chat and Cowork, it uses the memory of Claude, or gives you text to paste into your
+project instructions. Claude asks you before it saves the settings.
 
-The plugin contains no code, hooks or scripts. It adds one MCP server and the skills above:
+## Skills
 
-- **Server:** `https://mcp.solvimon.com`, Solvimon's hosted MCP server, the same server as the Solvimon connector in
-  Claude's connector directory.
-- **Sign-in:** OAuth. The first time Claude uses Solvimon you sign in to Solvimon and choose which platform to connect.
-  The plugin stores no credentials and asks for no API key.
-- **What is sent:** the requests Claude makes to that server on your behalf (for example a customer search or a draft
-  quote), and, when you import an order form, the signed PDF you choose. Nothing is sent anywhere else.
-- **Permissions:** the server acts as your Solvimon user, so it only shows and changes what your own role allows.
+| User | Skill | Function |
+|---|---|---|
+| All | `init` | Sets your role, platform and environment |
+| Finance | `billing-run-review` | Shows the status of the monthly billing run |
+| Finance | `customer-billing` | Shows the invoices, payments and subscriptions of a customer |
+| Finance | `explain-invoice` | Explains each line of an invoice |
+| Finance | `revenue-and-exports` | Shows revenue, MRR and ARR, and makes finance reports |
+| Finance, sales | `usage-and-credits` | Compares usage with limits, and shows the remaining credits |
+| Sales | `draft-quote` | Makes, checks and finalizes a quote |
+| Sales | `import-order-form` | Makes a draft quote from a signed order form |
+| Sales | `review-customer` | Makes a customer summary before a renewal or a call |
+| Pricing | `design-pricing` | Changes a pricing page into a design for meters, products and plans |
+| Pricing | `review-pricing-plan` | Finds errors in a pricing plan |
+| Developers | `build-with-solvimon` | Helps you add metering, subscriptions and webhooks to your application |
+| Developers | `troubleshoot-solvimon` | Finds the cause of a failed webhook, event, sync or payment |
+| Developers | `migrate-to-solvimon` | Tests a move from Stripe Billing, Metronome or a different system |
 
-## What it never does
+## Examples
 
-The server only drafts. It never activates, sends, signs, charges or refunds anything. Customers and subscriptions are
-created as drafts, quotes stop at draft (or finalized, once you confirm), and every result links to the record in
-Solvimon Desk, where someone on your team reviews and activates it. Finalizing a quote and deleting a draft quote both
-ask for your confirmation first.
+- "How is the billing run for this month?"
+- "Why is the October invoice for Acme higher?"
+- "Draft a quote for Acme on the Growth plan from 1 January."
+- "Here is our pricing page. How do we set this up in Solvimon?"
+- "Our webhooks stopped. Find the cause."
+
+## Live and test
+
+The plugin has two connections. Sign in only to the connections that you use.
+
+| Connection | Address | Use |
+|---|---|---|
+| `solvimon` | `https://mcp.solvimon.com` | Read live data. Draft quotes and customers. |
+| `solvimon-test` | `https://test.mcp.solvimon.com` | Build pricing. Test an integration or a migration. |
+
+Claude asks you before it changes from one environment to the other.
+
+## Safety
+
+**Drafts.** Claude makes new customers, subscriptions and quotes in live as drafts. A draft does not bill a customer.
+Solvimon does not send a draft to a customer.
+
+**Confirmation.** Claude asks for your confirmation before it finalizes a quote or deletes a draft quote.
+
+**Solvimon Desk.** Usually, you send, sign, accept and activate in Solvimon Desk. Some connections also let Claude record an
+acceptance or request a signature. Claude does this only if you ask for it and then confirm it.
+
+> **CAUTION:** A signature request goes to the customer immediately. If you use DocuSign, a completed signature also starts
+> a subscription that bills the customer.
+
+## Data and access
+
+- `init` saves only your role, platform, environment and billing entity. To remove them, tell Claude to forget the setup.
+- The plugin uses OAuth. It does not keep your credentials, and it does not ask for an API key.
+- Claude sends its requests to the two Solvimon servers in the table above.
+- Your Solvimon role controls the data that Claude can read and change.
+- The plugin does not collect usage data. It contains no scripts and no hooks.
+- To attach a signed order form, upload the PDF in Solvimon Desk. Then give Claude the document ID.
 
 ## Requirements
 
-- A Solvimon account. Drafting needs the OAuth sign-in with write access; with read access only, the skills answer
-  questions but can't draft.
-- Each skill names the Solvimon tools it uses. They are the same tools the Solvimon connector offers.
+- You must have a Solvimon account.
+- Solvimon must enable live access for your account. To get access, [contact Solvimon](https://www.solvimon.com/contact).
+- To draft, you must sign in with write access. With read access, Claude can only answer questions.
+- `design-pricing` and `build-with-solvimon` can give advice without an account.
+
+## Maintenance
+
+The file `evals/trigger-prompts.json` contains test prompts. Each prompt shows the skill that must start. Do a test with
+these prompts after you change a skill description.
 
 ## Links
 
-- Documentation: https://docs.solvimon.com
-- Support: https://docs.solvimon.com/platform-guides/getting-started
-- Privacy policy: https://www.solvimon.com/legal/privacy
-- Terms: https://www.solvimon.com/legal/terms-conditions
+- [Documentation](https://docs.solvimon.com)
+- [Support](https://docs.solvimon.com/platform-guides/getting-started)
+- [Privacy policy](https://www.solvimon.com/legal/privacy)
+- [Terms](https://www.solvimon.com/legal/terms-conditions)
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. Refer to `LICENSE`.

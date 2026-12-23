@@ -1,6 +1,6 @@
 ---
 name: explain-invoice
-description: Explain a Solvimon invoice line by line (usage-based charges, tiers, fees, credits and discounts), trace metered usage to the invoice it was billed on, find who changed a subscription, customer or invoice and when, and check whether an invoice email or reminder went out. Use when the user asks why an invoice or bill is higher or lower than expected, why usage is missing from an invoice, who changed something, or whether a customer was sent an invoice or reminder.
+description: Explain why a Solvimon invoice is what it is, line by line (usage charges, tiers, fees, credits, discounts), trace usage to the invoice it was billed on, find who changed a subscription, customer or invoice, and check whether an invoice email or reminder went out. Use when the user asks why a bill is higher or lower than expected, why usage is missing from it, who changed something, or whether a customer was sent it. To only look up what is open or paid, use customer-billing. For a failing integration or webhook, use troubleshoot-solvimon.
 ---
 
 # Explain an invoice
@@ -9,6 +9,14 @@ The user's own instructions come first: answer the question they asked, and only
 
 This workflow only reads. It never credits, resends or changes an invoice. When the user wants a change, say it is done
 in Solvimon Desk and give the link.
+
+## Before you start
+
+Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
+platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
+Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
 ## 1. Find the invoice
 
