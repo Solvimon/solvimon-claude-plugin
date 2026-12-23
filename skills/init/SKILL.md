@@ -6,7 +6,7 @@ description: Set up Solvimon for the person using it. Works out who they are (fi
 # Set up Solvimon
 
 Settle three things: who the user is, which platform they work on, and live or test. Read what you can, ask only what is
-left, and finish with a short setup summary. This workflow only reads.
+left, and finish with a short setup summary. It only reads in Solvimon; the one thing it writes is the saved setup.
 
 ## 1. Look before asking
 
