@@ -1,6 +1,6 @@
 ---
 name: review-pricing-plan
-description: Review a Solvimon pricing plan (usage-based, tiered, seat, flat-fee or credit-based pricing), its versions, prices, billing periods, currencies, add-ons and products, and point out what looks wrong or unusual. Use when the user asks to review, check, explain or compare a pricing plan, rate card or plan version.
+description: Review a pricing plan that already exists in Solvimon (usage-based, tiered, seat, flat-fee or credit-based), its versions, prices, billing periods, currencies, add-ons and products, and point out what looks wrong or unusual. Use when the user asks to review, check, explain or compare a pricing plan, rate card or plan version. To work out how to set up new pricing, use design-pricing.
 ---
 
 # Review a pricing plan
@@ -9,6 +9,14 @@ The user's own instructions come first: review what they asked about, in the dep
 
 This workflow only reads. Changing a plan (a new version, a price, a tier) is done in Solvimon Desk; say so and give the
 plan's `desk_url`. Never suggest editing an ACTIVE version: a change is a new version.
+
+## Before you start
+
+Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
+once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
+Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
 ## 1. Find the plan
 

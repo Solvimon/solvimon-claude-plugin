@@ -11,6 +11,14 @@ and say what has to be done in Solvimon Desk instead. Never say a quote was draf
 Drafting needs the write access the user grants when they sign in to Solvimon. When `create_quote` and `write_quote`
 are not available, tell the user to reconnect Solvimon with write access, or to draft the quote in Solvimon Desk.
 
+## Before you start
+
+Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
+once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
+Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
+
 ## 1. Find the customer
 
 `get_customers action=get` takes a `cust_` id or the customer's own reference. For a name, search:
@@ -74,7 +82,25 @@ can no longer be edited.
 
 Don't ask for signers, or offer to add them, while the version is DRAFT, WAITING_APPROVAL or APPROVED.
 
-## 8. Hand over
+## 8. After finalizing
 
-End with the quote's `desk_url` as a link and say what is left to do in Solvimon Desk: sending, signing, accepting and
-turning the quote into a subscription. Never build a Desk link yourself.
+Sending, signing, accepting and turning the quote into a subscription normally happen in Solvimon Desk. Some connections
+also offer them on `write_quote` as `accept`, `reject` and `request_signature`. Never suggest these yourself. When the
+user explicitly asks for one and the tool offers it:
+
+1. Call it without `confirmed` and show the summary it returns.
+2. Say in plain words what can't be undone. `request_signature` reaches the customer straight away. When DocuSign is
+   connected, a completed signature also turns the quote into a subscription that bills, with no further step in Desk.
+3. Repeat it with `"confirmed":true` only after a clear yes to that summary.
+
+A quote past its expiry date refuses every step. Offer `extend_expiry`, and agree the new date with the user first.
+
+## 9. Commission, only when asked
+
+`calculate_commission` with the `quot_` id returns the company's commission plan and the quote's facts. Read the plan
+against those facts and call it again with the `rules`. Report its number with the working and assumptions, never your
+own calculation. Commission is personal: give it only when the user asks.
+
+## 10. Hand over
+
+End with the quote's `desk_url` as a link and say what is left to do in Solvimon Desk. Never build a Desk link yourself.

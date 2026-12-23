@@ -1,6 +1,6 @@
 ---
 name: customer-billing
-description: Look up a Solvimon customer's invoices (open, overdue, paid, upcoming), payments, accounts receivable and subscriptions (plan, status, billing period, next invoice). Use when the user asks what a customer owes, was invoiced, paid, is subscribed to or will be billed, or which invoices are overdue.
+description: Look up what a Solvimon customer owes, was invoiced, paid or is subscribed to (open, overdue, paid and upcoming invoices, payments, and subscriptions with plan, status and next invoice). Use when the user asks for a customer's balance, invoices, payments or subscription, or which invoices are overdue. For why an amount is what it is, use explain-invoice. For a full account or renewal briefing, use review-customer.
 ---
 
 # Look up a customer's billing
@@ -9,6 +9,14 @@ The user's own instructions come first: answer the question they asked, and only
 
 This workflow only reads. It never changes a customer, invoice or subscription. When the user wants a change (crediting
 an invoice, cancelling a subscription), say it is done in Solvimon Desk and give the link.
+
+## Before you start
+
+Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
+once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
+Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
 ## 1. Find the customer
 

@@ -8,6 +8,14 @@ description: Check the health of a Solvimon monthly billing run or invoicing cyc
 The user's own instructions come first: answer the question they asked, at the depth they asked for. This workflow only
 reads. It never finalizes, sends or changes an invoice; finalizing happens in Solvimon Desk.
 
+## Before you start
+
+Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
+once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
+Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
+
 ## 1. Read the run
 
 `get_billing_run {"mode":"status","period":"2026-11"}`. Leave `period` out for the current month; a future month is
@@ -64,6 +72,5 @@ lists the invoices that failed, with their messages.
 
 ## Presenting it
 
-A short written summary is usually enough. When the user wants a dashboard or chart, build it only from the result:
-status tiles from `overall`, `revenue_at_risk`, `timeliness` and `next_run`; one row per entry in `checks`; `trend` for a
-chart of the last six runs; the variance checks' `top` for top movers; and `desk_url` to link rows.
+A short written summary is usually enough. When the user wants a dashboard, report page or chart, follow
+[references/dashboard.md](references/dashboard.md) so every month looks the same.

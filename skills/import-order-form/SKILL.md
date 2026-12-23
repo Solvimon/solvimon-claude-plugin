@@ -11,6 +11,14 @@ nothing is lost between contract and billing. Never say a quote was created with
 The import needs the write access the user grants when they sign in to Solvimon. When `import_order_form` is not
 available, tell the user to reconnect Solvimon with write access, or to enter the quote in Solvimon Desk.
 
+## Before you start
+
+Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
+once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
+Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
+
 ## 1. Read the document yourself
 
 Read the whole PDF and write down what it says, in its own words and numbers:
