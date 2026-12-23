@@ -9,8 +9,8 @@ Find the cause before suggesting a fix. This workflow only reads.
 
 ## Before you start
 
-Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
-once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never carry over
+Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
+platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never carry over
 between live and test.
 
 Settle the environment here even for a quick question: a test key, id or webhook used against live (or the other way

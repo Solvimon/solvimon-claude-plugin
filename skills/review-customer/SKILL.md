@@ -9,8 +9,8 @@ The user's own instructions come first. This workflow only reads.
 
 ## Before you start
 
-Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
-once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless
+Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
+platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless
 the user says test or sandbox, and say so when an answer comes from the sandbox. Ids never carry over between live and
 test. Don't run the full `init` skill for a single question.
 

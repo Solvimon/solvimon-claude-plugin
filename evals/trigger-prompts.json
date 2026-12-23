@@ -17,6 +17,14 @@
       "skill": "init"
     },
     {
+      "prompt": "Make the sandbox my default in Solvimon",
+      "skill": "init"
+    },
+    {
+      "prompt": "Forget my Solvimon setup",
+      "skill": "init"
+    },
+    {
       "prompt": "How is December's billing run going?",
       "skill": "billing-run-review"
     },

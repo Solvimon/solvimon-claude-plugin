@@ -13,6 +13,10 @@ The plugin has skills for finance, sales and developers. It operates in Claude (
 `init` finds your role, your platform and the correct environment (live or test). This step is optional. The other skills
 also find the platform and the environment.
 
+`init` can save these settings. Then you do not have to set them again. In Claude Code, it saves them in your personal
+`~/.claude/CLAUDE.md` file. In Claude chat and Cowork, it uses the memory of Claude, or gives you text to paste into your
+project instructions. Claude asks you before it saves the settings.
+
 ## Skills
 
 | User | Skill | Function |
@@ -66,6 +70,7 @@ acceptance or request a signature. Claude does this only if you ask for it and t
 
 ## Data and access
 
+- `init` saves only your role, platform, environment and billing entity. To remove them, tell Claude to forget the setup.
 - The plugin uses OAuth. It does not keep your credentials, and it does not ask for an API key.
 - Claude sends its requests to the two Solvimon servers in the table above.
 - Your Solvimon role controls the data that Claude can read and change.

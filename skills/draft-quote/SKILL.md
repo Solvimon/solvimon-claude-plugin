@@ -13,8 +13,8 @@ are not available, tell the user to reconnect Solvimon with write access, or to 
 
 ## Before you start
 
-Use the platform and environment already settled in this conversation. When there is none, call `get_solvimon_account`
-once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
+Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
+platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
 Ids never carry over between live and test. Don't run the full `init` skill for a single question.
 
 For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
