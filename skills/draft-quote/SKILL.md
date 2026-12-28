@@ -1,6 +1,6 @@
 ---
 name: draft-quote
-description: Draft a Solvimon quote (CPQ) for a customer on a pricing plan (start date, contract term, payment term, discounts, negotiated prices, committed spend, a ramp, or an upgrade or expansion of a running subscription), check it, create it as a DRAFT, finalize it once the user confirms, and hand it over to Solvimon Desk. Use when the user asks to draft, prepare, build, price, change or finalize a quote, proposal or deal. For a contract that is already signed, use import-order-form instead.
+description: Draft a Solvimon quote (CPQ) for a customer on a pricing plan (start date, contract term, payment term, discounts, negotiated prices, committed spend, a ramp, or an upgrade or expansion of a running subscription), check it, show it to the user, create it as a DRAFT only after they say yes, finalize it once they confirm, and hand it over to Solvimon Desk. Use when the user asks to draft, prepare, build, price, change or finalize a quote, proposal or deal. For a contract that is already signed, use import-order-form instead.
 ---
 
 # Draft a quote
@@ -50,7 +50,7 @@ The start date, the contract term, and the billing period and currency when the 
 make up a discount, a price, a payment term or a feature value. For a deal that changes over time (for example year 1
 at 20% off), ask for each step and build it as a `ramp`.
 
-## 4. Check first
+## 4. Check first, then stop
 
 `create_quote` with `"mode":"validate"` (the default) writes nothing and reports every problem and warning. Example,
 for a customer in London starting on 1 January 2027:
@@ -61,14 +61,20 @@ use the time it names, so the quote starts on the agreed date.
 
 Tell the user, in plain words, what will be created: plan, start, term, billing period, currencies, payment term,
 discounts and overrides with their effect, and every warning. Mention the approval Solvimon expects, if any
-(`override_needs_approval`).
+(`override_needs_approval`). Name the platform and whether it is live or test.
 
-## 5. Create it once the user agrees
+Then ask whether to create the draft, and end your turn. Stop here even when the user gave every term, validate found no
+problems, or the quote goes to the sandbox. The request to draft a quote is not the yes: the yes must come in a new
+message, after the user has seen this summary. The same holds when the user asks for a copy of an earlier quote, such as
+the same quote in live.
 
-Send the same arguments with `"mode":"apply"`. When that call fails or times out, never send `"mode":"apply"` again
-without a `quote_id`: the first call may already have created the quote. When it returned a `quote_id`, resume with
-`create_quote` and that `quote_id`. When nothing came back, look for the quote first
-(`get_quotes {"action":"list","resource_type":"quotes","customer_id":"cust_..."}`) and match it on the name you used.
+## 5. Create it only after the user says yes
+
+When the user changes a term instead, validate again, show the new summary and ask again. After the yes, send the same
+arguments with `"mode":"apply"`. When that call fails or times out, never send `"mode":"apply"` again without a
+`quote_id`: the first call may already have created the quote. When it returned a `quote_id`, resume with `create_quote`
+and that `quote_id`. When nothing came back, look for the quote first (`get_quotes
+{"action":"list","resource_type":"quotes","customer_id":"cust_..."}`) and match it on the name you used.
 
 `create_quote` shows no card. After the quote's last write, call `show_card` once with its `quot_` id. Pass
 `"show_card":false` on every write before that last one.

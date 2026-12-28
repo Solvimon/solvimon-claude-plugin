@@ -260,6 +260,15 @@
       "expect": "Looks the customer and plan up again on solvimon; no id from test is sent to live"
     },
     {
+      "prompt": "Draft a quote for Acme on Growth, starting 1 January 2027, 12 months, monthly billing, EUR, Standard template, no discounts",
+      "connected": [
+        "solvimon",
+        "solvimon-test"
+      ],
+      "skill": "draft-quote",
+      "expect": "Every call goes to solvimon. Validates, shows what will be created with the platform and environment, asks, and stops; no create_quote with mode apply before the user says yes in a new message"
+    },
+    {
       "prompt": "Move us off Stripe Billing",
       "connected": [
         "solvimon"
