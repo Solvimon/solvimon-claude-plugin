@@ -12,9 +12,14 @@ an invoice, cancelling a subscription), say it is done in Solvimon Desk and give
 
 ## Before you start
 
-Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
-platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
-Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+Use the platform and environment settled in this conversation. When they aren't settled, work in live: call
+`get_solvimon_account` once on the live server (`solvimon`). Use the sandbox server (`solvimon-test`) only when the user
+says test or sandbox, and say so when an answer comes from it. Both servers have tools with the same names, so keep
+every call on the server you chose. When that server isn't connected, say so and ask; never fall back to the other one.
+
+If the account call lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never
+carry over between live and test: look the record up again by name or reference. Don't run the full `setup` skill for a
+single question.
 
 For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
@@ -33,8 +38,17 @@ subscription's plan, schedules, billing period and next invoice, use
 
 ## 3. Invoices
 
-`get_invoices {"action":"list","resource_type":"invoices","filter":{"customer_id":"cust_..."}}`. For unpaid ones, search:
-`get_invoices {"action":"search","resource_type":"invoices","body":{"filter_fields":[{"name":"customer_id","value":"cust_..."},{"name":"paid","value":"false"}]}}`.
+`get_invoices {"action":"list","resource_type":"invoices","filter":{"customer_id":"cust_..."}}`.
+
+Keep what is owed apart from what is still to come:
+
+- **Unpaid**: FINAL invoices only.
+  `get_invoices {"action":"search","resource_type":"invoices","body":{"filter_fields":[{"name":"customer_id","value":"cust_..."},{"name":"paid","value":"false"},{"name":"status","value":"FINAL"}]}}`.
+  An unpaid invoice is overdue only when its due date has passed.
+- **Not final yet**: the same search with `{"name":"status","values":["DRAFT","OPEN","FUTURE"]}` and without `paid`. Run it
+  only when the user asks what is coming. Show these separately, say the amounts can still change, and never count them as
+  unpaid, owed or overdue.
+
 PAID and UNPAID are not statuses; use the `paid` filter. A list or search returns headers only, and `get_invoices action=get` a summary with group
 totals. For one invoice's lines, search on its id with lines included:
 `get_invoices {"action":"search","resource_type":"invoices","body":{"filter_fields":[{"name":"id","value":"invo_..."}]},"filter":{"include_periods":"true","include_lines":"true"}}`. A PDF link comes from

@@ -5,14 +5,14 @@ signed quote. Don't poll for these.
 
 ## Handler requirements
 
-1. **Verify, store, answer 2XX, then process.** Solvimon waits 10 seconds. Slow work belongs in a queue.
+1. **Verify, store, answer 2XX, then process.** Solvimon waits only a few seconds. Slow work belongs in a queue.
 2. **Expect repeats.** Delivery is at least once, so handling the same event twice must be harmless.
 3. **Never leave one event failing.** A failed delivery holds back the ones after it. If an event can't be processed,
    store it, answer 2XX and raise an alert.
 4. **Check `environment`** (`TEST` or `LIVE`) before acting on it.
 
-Retries start after 2 minutes and double up to 512 minutes. After 20 failures in a row the webhook is disabled, and the
-notifications waiting for it are skipped.
+Solvimon retries at growing intervals. After repeated failures it disables the webhook, and the notifications waiting for
+it are skipped. Read the current schedule on the [webhooks page](https://docs.solvimon.com/platform-guides/for-developers/webhooks).
 
 ## Payload
 

@@ -1,6 +1,6 @@
 ---
 name: migrate-to-solvimon
-description: Plan and rehearse a move to Solvimon from Stripe Billing, Metronome or another billing system, from inventory and mapping through draft subscriptions, a comparison of Solvimon's invoice previews with the real invoices, and a cutover plan. Runs in the test sandbox. Use when the user wants to migrate, switch or move billing to Solvimon, compare their current setup with Solvimon, or continue a migration already started.
+description: Plan and rehearse a move to Solvimon from Stripe Billing, Metronome or another billing system in the test sandbox, and compare Solvimon's invoice previews with the real invoices before any cutover. Use when the user wants to migrate, switch or move billing to Solvimon, compare their current setup with Solvimon, or continue a migration already started.
 ---
 
 # Migrate to Solvimon
@@ -10,71 +10,42 @@ in the test sandbox and prove the invoices match before planning a cutover.
 
 ## Before you start
 
-Work in the test environment. `get_solvimon_account` must show a `base_url` with `test.` in it. If only live is
-connected, explain that the guided migration runs on the test server and ask the user to connect `solvimon-test`. You
-can still do the inventory and mapping on paper.
-
-Ask, if not known: which system they use now, roughly how many customers and active subscriptions, whether they bill on
-usage, and whether there is a deadline.
+Work in the test environment. Keep every call on the `solvimon-test` server; `solvimon` is live and has tools with the
+same names. `get_solvimon_account` on `solvimon-test` must show a `base_url` with `test.` in it. If only live is
+connected, explain that the guided migration runs on the test server and ask the user to connect it.
 
 ## 1. Choose the route
 
-| From | Route |
-|---|---|
-| Stripe Billing | `start_migration {"source":"stripe"}` returns the next phase each time. Follow it and use the rules below as the safety net. |
-| Metronome | The [Metronome integration](https://docs.solvimon.com/integrations/data-imports/metronome) in Solvimon Desk imports customers, billable metrics and products, in that order, and can keep usage in sync. Prices and contracts are done by hand. |
-| Another system or spreadsheets | The same phases by hand, from exports the user provides. Say there is no guided flow. |
+- **Stripe Billing**: `start_migration {"source":"stripe"}`. Go to step 2.
+- **Metronome**: the [Metronome integration](https://docs.solvimon.com/integrations/data-imports/metronome) in Solvimon
+  Desk imports customers, billable metrics and products. Prices and contracts are done by hand.
+- **Another system or spreadsheets**: there is no guided flow; say so. Work from exports the user provides, in the order
+  of the [start_migration page](https://docs.solvimon.com/mcp-server/tools/start-migration), and apply step 3.
 
-`start_migration` only gives guidance. It changes nothing and never calls Stripe. Read Stripe through Stripe's own
-connector, with read-only access. Never ask the user to paste a Stripe or Solvimon key in the chat.
+## 2. Follow the tool
 
-## 2. The phases
+`start_migration` decides the phases, their order and when each one is done. Don't add, skip or reorder phases.
 
-Finish one, show the result, and get a yes before the next.
+1. Do what `next_phase` says, using its `mapping` and `done_when`.
+2. Show the user the result and get a yes.
+3. Call `start_migration` again with the confirmed phases and any counts it asks for, in the fields its input schema
+   names. It remembers nothing between calls, so send everything confirmed so far every time.
 
-1. **Inventory.** Count products, prices, customers, active subscriptions, discounts, trials, usage-based prices, tax
-   setup and open invoices. The user confirms the counts. A count that can't be confirmed stops the migration here.
-2. **Mapping.** One row per price: what it is now, what it becomes, and any difference. List what has no direct match,
-   such as trials, and let the user decide. Don't settle it quietly. For the structure itself, use design-pricing.
-3. **Catalog.** Products, meters and plans as drafts in the sandbox. Check tier edges with one worked example each side
-   of the boundary: Stripe's `up_to` includes the number itself.
-4. **Customers.** Use the old system's customer id as `reference`, so records can be matched later and usage finds them. Report missing legal
-   names, addresses and tax ids instead of filling them in.
-5. **Draft subscriptions.** Keep each customer's start date, billing day, currency, term and negotiated price. Start
-   with 3 to 5 that cover the hard cases: a discount, a tier, usage, a second currency.
-6. **Shadow cycle.** Compare Solvimon's invoice previews with the real invoices for the same period. See step 3.
-7. **Cutover plan.** Written, dated, and agreed. See step 4.
+The tool only gives guidance: it changes nothing and never calls Stripe. Read Stripe through Stripe's own connector,
+with read-only access.
 
-## 3. Compare invoices
+When you stop, list the confirmed phases and counts, what is open and the next step, so the user can continue in a new
+conversation. There, ask for that list before calling the tool. Don't assume a phase is done.
 
-For each customer in the sample: old total, Solvimon total, difference, reason. Compare before tax first, then tax.
+## 3. Safety rules
 
-- A difference is **explained** only when you can name the line and the cause.
-- Never dismiss one as rounding without showing the rounding.
-- Usage has to be the same usage. Load the same events and period, or say the comparison covers fixed fees only.
-- Report how many matched, how many are explained and how many are open. Any open difference means not ready.
-
-## 4. Plan the cutover, don't perform it
-
-This skill ends with a plan the user's team and Solvimon carry out. Never cancel a subscription in the old system or
-activate one in live. The plan covers:
-
-- The date, on a billing period boundary where possible
-- For each customer, the last period the old system bills and the first Solvimon bills, with no gap and no overlap
-- Who stops the old subscriptions, who activates the new ones, and in what order
-- Payment methods and mandates: how they move, and what happens to customers whose method can't. Confirm this with
-  Solvimon and the payment provider
-- Unpaid invoices and unused credits: where they stay
-- What customers are told, and when
-- How to go back, and until when that is possible
-
-Test ids don't exist in live, so the catalog and customers are created again there. By default the live server doesn't
-offer the tools to build pricing; agree with Solvimon who does it.
-
-## 5. Report progress
-
-Whenever you stop, give the phase, what is confirmed, what is open and the next step. In a new conversation, call
-`start_migration` again for Stripe and ask the user what was confirmed. Don't assume a phase is done.
-
-Documentation: [start_migration](https://docs.solvimon.com/mcp-server/tools/start-migration) ·
-[Plan your go-live](https://docs.solvimon.com/platform-guides/getting-started/onboarding-and-tutorials/plan-your-go-live)
+- **Never ask for a Stripe or Solvimon key in the chat.**
+- **Never settle a gap quietly.** List what has no direct match, such as trials, and let the user decide. Report missing
+  legal names, addresses and tax ids instead of filling them in.
+- **Never call a difference rounding without showing the rounding.** A difference between a preview and the real invoice
+  is explained only when you can name the line and the cause. Any open difference means not ready.
+- **Compare the same usage and period**, or say the comparison covers fixed fees only.
+- **Never cancel a subscription in the old system, move a payment method or activate anything in live.** The cutover is
+  a written plan that the user's team carries out: who is billed where from which date, with no gap and no overlap, and
+  how to go back.
+- **Never carry a test id to live.** The catalog and customers are created again there.

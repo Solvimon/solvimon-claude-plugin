@@ -14,9 +14,14 @@ Two tools, for two kinds of question:
 
 ## Before you start
 
-Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
-platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
-Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+Use the platform and environment settled in this conversation. When they aren't settled, work in live: call
+`get_solvimon_account` once on the live server (`solvimon`). Use the sandbox server (`solvimon-test`) only when the user
+says test or sandbox, and say so when an answer comes from it. Both servers have tools with the same names, so keep
+every call on the server you chose. When that server isn't connected, say so and ask; never fall back to the other one.
+
+If the account call lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never
+carry over between live and test: look the record up again by name or reference. Don't run the full `setup` skill for a
+single question.
 
 For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 

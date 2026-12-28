@@ -66,8 +66,8 @@ The sample invoice is the real test. If the user says a line is wrong, fix the d
 
 ## 6. Offer to build it in the sandbox
 
-Only after the user agrees with the design, and only in the test environment. Check that `get_solvimon_account` shows a
-`base_url` with `test.` in it.
+Only after the user agrees with the design, and only on the `solvimon-test` server; `solvimon` is live and has tools
+with the same names. Check that `get_solvimon_account` on `solvimon-test` shows a `base_url` with `test.` in it.
 
 `start_onboarding` reads the account and returns the next step each time. Follow it, using the agreed design instead of
 asking again. Without it, build in this order: products and items (`write_product_catalog`), meters

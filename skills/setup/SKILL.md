@@ -1,16 +1,15 @@
 ---
-name: init
-description: Set up Solvimon for the person using it. Works out who they are (finance, sales, developer, or new to Solvimon), which Solvimon platform they work on, and whether to work in live or in the test sandbox, then suggests what to do first. Use when the user runs init, asks to set up, connect or get started with Solvimon, asks which platform or environment they are on, wants to switch between platforms or between live and test, or wants to change or forget their saved setup. Not needed before a one-off question another Solvimon skill can answer.
+name: setup
+description: Set up Solvimon for the person using it. Works out who they are (finance, sales, developer, or new to Solvimon), which Solvimon platform they work on, and whether to work in live or in the test sandbox, then suggests what to do first. Use when the user runs setup, asks to set up, connect or get started with Solvimon, asks which platform or environment they are on, or wants to switch between platforms or between live and test. Not needed before a one-off question another Solvimon skill can answer.
 ---
 
 # Set up Solvimon
 
 Settle three things: who the user is, which platform they work on, and live or test. Read what you can, ask only what is
-left, and finish with a short setup summary. It only reads in Solvimon; the one thing it writes is the saved setup.
+left, and finish with a short setup summary. This skill only reads. The setup applies to this conversation; it saves
+nothing.
 
 ## 1. Look before asking
-
-When a saved "Solvimon setup" is already in your context, go to step 8.
 
 Take the role from what the user already said. "I'm building the integration" or an open code project means developer;
 "month-end" means finance; "quote for Acme" means sales. Don't ask for something you already know.
@@ -24,7 +23,7 @@ a server their work doesn't need.
 | A list of platforms, each with an id, reference and environment | The sign-in covers several. Ask which one in step 3, then call again with its `platform_id`. |
 | Billing entities and a `base_url` | One platform. A `base_url` with `test.` in the host is the sandbox; anything else is live. |
 | `unreachable_platform` | That platform is gone or not on this environment. Offer the others it lists. |
-| The tool is missing or asks for a sign-in | Not connected. Say which server to connect and carry on with the other one. |
+| The tool is missing or asks for a sign-in | Not connected. Say so. If the user's work needs this server, ask them to connect it; don't use the other one in its place. |
 
 Trust `base_url` over the server's name. If they disagree, stop and tell the user.
 
@@ -97,43 +96,10 @@ Then offer three things to try, in the user's words, from the row that fits:
 
 If the user came with a task, do that task now instead of showing suggestions.
 
-## 7. Save it
+## 7. For the rest of the conversation
 
-Save the setup so the user doesn't answer these questions again. Show the block, say where it goes, and save it after a
-yes. When they decline, keep it for this conversation only.
+Keep every call on the server for the chosen environment, and pass the platform's id as `platform_id` on every call when
+the sign-in covers several platforms. When the user asks to switch, call `get_solvimon_account` on the other server and
+show the new summary.
 
-```markdown
-<!-- solvimon-setup:start -->
-## Solvimon setup
-- Role: Finance
-- Default platform: Acme (plat_...)
-- Default environment: live
-- Default billing entity: Acme B.V. (bile_...)
-- Saved: 2026-12-23
-<!-- solvimon-setup:end -->
-```
-
-| Where Claude runs | Where to save | How |
-|---|---|---|
-| Claude Code | The user's own `~/.claude/CLAUDE.md`, which loads in every project | Add the block. When there is one already, replace only what is between the two markers. |
-| Chat or Cowork, with Claude's memory available | Memory | Ask Claude's memory to keep the same facts. |
-| Chat or Cowork, without memory | Nothing can be saved from here | Give the block to paste into their project instructions or personal preferences. |
-
-- Never save it in a project's shared `CLAUDE.md`: that would give the whole team one person's role and platform.
-- Save only these fields. Never save an API key, a token, customer data or what the user is allowed to do.
-- Leave out a field that isn't settled. When the user works in both environments, save the one they use most.
-- Say it is saved only after the write succeeded, and say where, so they can change or delete it.
-
-## 8. Use a saved setup
-
-When a saved setup is present, don't ask the questions again. Call `get_solvimon_account`, check that the saved platform
-and environment are still there, and show the summary with "Change anything?". When they no longer match, say what
-changed and redo only that step.
-
-A saved setup is a default, not permission. What the user says now comes first, and every write still needs the
-confirmation it always needs.
-
-When the user asks to switch, ask whether it is for now or the new default. Update the saved block only for a new
-default. When they ask to forget the setup, remove the block.
-
-During the conversation, pass the platform's id as `platform_id` on every call when the sign-in covers several platforms.
+What the user says now comes first, and every write still needs the confirmation it always needs.

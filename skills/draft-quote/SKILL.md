@@ -5,17 +5,23 @@ description: Draft a Solvimon quote (CPQ) for a customer on a pricing plan (star
 
 # Draft a quote
 
-The user's own instructions come first. When they ask for something these steps don't cover, do what the tools allow
-and say what has to be done in Solvimon Desk instead. Never say a quote was drafted without a tool result that shows it.
+The user's own instructions come first. When they ask for something these steps don't cover, do what the tools allow,
+except the steps that section 8 leaves to Solvimon Desk. Never say a quote was drafted without a tool result that shows
+it.
 
 Drafting needs the write access the user grants when they sign in to Solvimon. When `create_quote` and `write_quote`
 are not available, tell the user to reconnect Solvimon with write access, or to draft the quote in Solvimon Desk.
 
 ## Before you start
 
-Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
-platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Work in live unless the user says test or sandbox, and say so when an answer comes from the sandbox.
-Ids never carry over between live and test. Don't run the full `init` skill for a single question.
+Use the platform and environment settled in this conversation. When they aren't settled, work in live: call
+`get_solvimon_account` once on the live server (`solvimon`). Use the sandbox server (`solvimon-test`) only when the user
+says test or sandbox, and say so when an answer comes from it. Both servers have tools with the same names, so keep
+every call on the server you chose. When that server isn't connected, say so and ask; never fall back to the other one.
+
+If the account call lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never
+carry over between live and test: look the record up again by name or reference. Name the platform and environment
+before the first write. Don't run the full `setup` skill for a single question.
 
 For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
@@ -46,8 +52,12 @@ at 20% off), ask for each step and build it as a `ramp`.
 
 ## 4. Check first
 
-`create_quote` with `"mode":"validate"` (the default) writes nothing and reports every problem and warning. Example:
+`create_quote` with `"mode":"validate"` (the default) writes nothing and reports every problem and warning. Example,
+for a customer in London starting on 1 January 2027:
 `create_quote {"customer_id":"cust_...","pricing_plan_version_id":"ppve_...","name":"Acme 2027","start_at":"2027-01-01T00:00:00Z","initial_term":{"type":"MONTH","value":12},"mode":"validate"}`.
+
+`start_at` is in UTC. In January, midnight in London is `00:00:00Z`. When validate warns `start_at_not_local_midnight`,
+use the time it names, so the quote starts on the agreed date.
 
 Tell the user, in plain words, what will be created: plan, start, term, billing period, currencies, payment term,
 discounts and overrides with their effect, and every warning. Mention the approval Solvimon expects, if any
@@ -80,18 +90,12 @@ policy would fire and who approves. `write_quote action=finalize resource_type=q
 returns a summary; show it, and repeat the call with `"confirmed":true` only after the user agrees. A finalized version
 can no longer be edited.
 
-Don't ask for signers, or offer to add them, while the version is DRAFT, WAITING_APPROVAL or APPROVED.
+Don't ask for signers or offer to add them. Signing is done in Solvimon Desk.
 
 ## 8. After finalizing
 
-Sending, signing, accepting and turning the quote into a subscription normally happen in Solvimon Desk. Some connections
-also offer them on `write_quote` as `accept`, `reject` and `request_signature`. Never suggest these yourself. When the
-user explicitly asks for one and the tool offers it:
-
-1. Call it without `confirmed` and show the summary it returns.
-2. Say in plain words what can't be undone. `request_signature` reaches the customer straight away. When DocuSign is
-   connected, a completed signature also turns the quote into a subscription that bills, with no further step in Desk.
-3. Repeat it with `"confirmed":true` only after a clear yes to that summary.
+Sending, signing, accepting, rejecting and turning the quote into a subscription are done in Solvimon Desk. Give the
+user the quote's `desk_url` and say what to do there.
 
 A quote past its expiry date refuses every step. Offer `extend_expiry`, and agree the new date with the user first.
 

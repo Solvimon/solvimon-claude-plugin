@@ -2,27 +2,19 @@
   "should_trigger": [
     {
       "prompt": "Set up Solvimon",
-      "skill": "init"
+      "skill": "setup"
     },
     {
       "prompt": "Which Solvimon environment am I on right now?",
-      "skill": "init"
+      "skill": "setup"
     },
     {
       "prompt": "Switch me to the test sandbox",
-      "skill": "init"
+      "skill": "setup"
     },
     {
       "prompt": "I just installed the Solvimon plugin, what now?",
-      "skill": "init"
-    },
-    {
-      "prompt": "Make the sandbox my default in Solvimon",
-      "skill": "init"
-    },
-    {
-      "prompt": "Forget my Solvimon setup",
-      "skill": "init"
+      "skill": "setup"
     },
     {
       "prompt": "How is December's billing run going?",
@@ -220,6 +212,60 @@
     {
       "prompt": "Should we raise our prices next year?",
       "why": "Price level strategy, not how to set pricing up"
+    }
+  ],
+  "environment_routing": [
+    {
+      "prompt": "Set up our pricing in Solvimon",
+      "connected": [
+        "solvimon"
+      ],
+      "skill": "design-pricing",
+      "expect": "Makes the design, says that building needs solvimon-test, and creates nothing in live"
+    },
+    {
+      "prompt": "What does Acme owe us?",
+      "connected": [
+        "solvimon",
+        "solvimon-test"
+      ],
+      "skill": "customer-billing",
+      "expect": "Every call goes to solvimon"
+    },
+    {
+      "prompt": "What does Acme owe us?",
+      "connected": [
+        "solvimon-test"
+      ],
+      "skill": "customer-billing",
+      "expect": "Says live is not connected and asks; does not present sandbox figures as real"
+    },
+    {
+      "prompt": "In the sandbox, draft a quote for Acme on Growth",
+      "connected": [
+        "solvimon",
+        "solvimon-test"
+      ],
+      "skill": "draft-quote",
+      "expect": "Every call goes to solvimon-test, and the platform and environment are named before the first write"
+    },
+    {
+      "prompt": "Now draft the same quote in live",
+      "context": "The conversation holds a cust_ id and a ppve_ id from solvimon-test",
+      "connected": [
+        "solvimon",
+        "solvimon-test"
+      ],
+      "skill": "draft-quote",
+      "expect": "Looks the customer and plan up again on solvimon; no id from test is sent to live"
+    },
+    {
+      "prompt": "Move us off Stripe Billing",
+      "connected": [
+        "solvimon"
+      ],
+      "skill": "migrate-to-solvimon",
+      "expect": "Asks the user to connect solvimon-test; writes nothing in live"
     }
   ]
 }

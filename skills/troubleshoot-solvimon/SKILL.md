@@ -5,13 +5,15 @@ description: Find out why something in Solvimon isn't working, such as webhooks 
 
 # Troubleshoot Solvimon
 
-Find the cause before suggesting a fix. This workflow only reads.
+Find the cause before suggesting a fix. Finding it only reads. Never change anything in live from here.
 
 ## Before you start
 
-Use the platform and environment settled in this conversation, or else the user's saved "Solvimon setup". Name the
-platform and environment before the first write. When neither exists, call `get_solvimon_account` once. If it lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never carry over
-between live and test.
+Use the platform and environment settled in this conversation. When they aren't settled, ask whether the problem is in
+live or test, then call `get_solvimon_account` once on that server: `solvimon` is live, `solvimon-test` is the sandbox.
+Both have tools with the same names, so keep every call on the server you chose. When it isn't connected, say so; never
+fall back to the other one. If the call lists several platforms, ask which one and pass its id as `platform_id` on every
+call. Ids never carry over between live and test.
 
 Settle the environment here even for a quick question: a test key, id or webhook used against live (or the other way
 round) is a common cause by itself.
@@ -41,15 +43,16 @@ a permission or the platform.
 
 ## 3. Known causes
 
-- **Webhooks**: Solvimon needs a 2XX answer within 10 seconds. One failing delivery holds back the ones after it, so fix
-  the first failure. After 20 failed retries in a row the webhook is disabled and has to be switched on again.
+- **Webhooks**: Solvimon needs a quick 2XX answer. One failing delivery holds back the ones after it, so fix
+  the first failure. After repeated failures the webhook is disabled and has to be switched on
+  again. The current time limit and retry schedule are on the Webhooks page below.
 - **401**: a test key on live or the reverse, a missing `X-API-KEY` header, or a revoked key.
-- **404 `RESOURCE_NOT_FOUND`**: an id from the other environment, a reference with different capitals, or a record still
-  in DRAFT.
+- **404 `RESOURCE_NOT_FOUND`**: an id from the other environment, a reference with different capitals, or a record in
+  DRAFT, which some endpoints don't return.
 - **Duplicate events**: a repeated `reference` is accepted with a success code but only the first is billed. That is
   intended.
 - **Event not matched**: no active subscription at that timestamp, the wrong meter, or an unknown customer reference.
-- **Invoice in DRAFT**: normal for some hours after the period ends (8 by default). An invoice on hold stays there until
+- **Invoice in DRAFT**: normal for some hours after the period ends (`get_settings {"section":"invoice"}` shows the grace period). An invoice on hold stays there until
   released.
 
 For an error not listed, look it up with `search_docs` before explaining it. Never explain an error code from memory.
@@ -69,7 +72,8 @@ Fixing usually happens in Solvimon Desk or the user's own code. In the test envi
 
 ## 5. When it needs Solvimon support
 
-When the data shows no cause, stop and write the message for them, ready to send:
+When the data shows no cause, stop and write a message for Solvimon support, ready to send. The user can post it in
+their company's Solvimon support channel in Slack, or open **Need help?** in Solvimon Desk. Include:
 
 - Environment and platform
 - What was expected and what happened, with the time and time zone

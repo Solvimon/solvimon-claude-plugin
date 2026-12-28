@@ -8,20 +8,16 @@ The plugin has skills for finance, sales and developers. It operates in Claude (
 
 1. Install the plugin.
 2. Sign in to Solvimon when Claude tells you to.
-3. Run `init`, or type "Set up Solvimon".
+3. In Claude Code, run `/solvimon:setup`. In Claude chat or Cowork, type "Set up Solvimon".
 
-`init` finds your role, your platform and the correct environment (live or test). This step is optional. The other skills
-also find the platform and the environment.
-
-`init` can save these settings. Then you do not have to set them again. In Claude Code, it saves them in your personal
-`~/.claude/CLAUDE.md` file. In Claude chat and Cowork, it uses the memory of Claude, or gives you text to paste into your
-project instructions. Claude asks you before it saves the settings.
+The `setup` skill finds your role, your platform and the correct environment (live or test). This step is optional. The
+setup applies only to the current conversation. The plugin does not save it.
 
 ## Skills
 
 | User | Skill | Function |
 |---|---|---|
-| All | `init` | Sets your role, platform and environment |
+| All | `setup` | Finds your role, platform and environment |
 | Finance | `billing-run-review` | Shows the status of the monthly billing run |
 | Finance | `customer-billing` | Shows the invoices, payments and subscriptions of a customer |
 | Finance | `explain-invoice` | Explains each line of an invoice |
@@ -50,32 +46,39 @@ The plugin has two connections. Sign in only to the connections that you use.
 
 | Connection | Address | Use |
 |---|---|---|
-| `solvimon` | `https://mcp.solvimon.com` | Read live data. Draft quotes and customers. |
+| `solvimon` | `https://mcp.solvimon.com` | Read live data. Draft quotes, customers and subscriptions. |
 | `solvimon-test` | `https://test.mcp.solvimon.com` | Build pricing. Test an integration or a migration. |
 
-Claude asks you before it changes from one environment to the other.
+The `solvimon` connection uses the same server as the Solvimon connector in the Claude connector directory.
+
+Most skills use live, unless you tell Claude to use test. The skills that build pricing, an integration or a migration
+use test. Claude asks you before it changes from one environment to the other.
 
 ## Safety
 
-**Drafts.** Claude makes new customers, subscriptions and quotes in live as drafts. A draft does not bill a customer.
-Solvimon does not send a draft to a customer.
+**Drafts.** In live, Claude makes new customers, subscriptions and quotes as drafts. A draft does not bill a customer.
 
 **Confirmation.** Claude asks for your confirmation before it finalizes a quote or deletes a draft quote.
 
-**Solvimon Desk.** Usually, you send, sign, accept and activate in Solvimon Desk. Some connections also let Claude record an
-acceptance or request a signature. Claude does this only if you ask for it and then confirm it.
+**Solvimon Desk.** Use Solvimon Desk to send, sign and accept a quote, and to activate a customer or a
+subscription. The skills do not do these steps in live.
 
-> **CAUTION:** A signature request goes to the customer immediately. If you use DocuSign, a completed signature also starts
-> a subscription that bills the customer.
+**Invoices.** No skill changes an invoice. But the live connection has a tool that can add or remove a line on a draft
+invoice or an open invoice. Claude must show you the change and get your confirmation first.
+
+> **CAUTION:** An open invoice is not a draft. If you add a line to an open invoice, Solvimon bills that line to the
+> customer when the invoice becomes final.
 
 ## Data and access
 
-- `init` saves only your role, platform, environment and billing entity. To remove them, tell Claude to forget the setup.
-- The plugin uses OAuth. It does not keep your credentials, and it does not ask for an API key.
-- Claude sends its requests to the two Solvimon servers in the table above.
-- Your Solvimon role controls the data that Claude can read and change.
-- The plugin does not collect usage data. It contains no scripts and no hooks.
+**What is sent.** Claude sends its requests to the two Solvimon servers in the table above. A request contains the data
+that the task needs, for example a customer name or the terms of a quote. When you import an order form, Claude sends
+the contract data that it reads from the PDF. The plugin does not send data to other servers.
+
 - To attach a signed order form, upload the PDF in Solvimon Desk. Then give Claude the document ID.
+- The plugin uses OAuth. It does not keep your credentials, and it does not ask for an API key.
+- Your Solvimon role controls the data that Claude can read and change.
+- The plugin does not collect usage data. It runs no scripts and no hooks.
 
 ## Requirements
 
@@ -84,15 +87,36 @@ acceptance or request a signature. Claude does this only if you ask for it and t
 - To draft, you must sign in with write access. With read access, Claude can only answer questions.
 - `design-pricing` and `build-with-solvimon` can give advice without an account.
 
+## API guide for developers
+
+Solvimon publishes an API guide as a skill for coding agents. The `build-with-solvimon` skill reads this guide from the
+documentation site. To install the guide on your computer, use this command:
+
+```bash
+npx skills add https://docs.solvimon.com
+```
+
+## Support
+
+- Write a message in the Solvimon support channel of your company in Slack.
+- As an alternative, click **Need help?** in Solvimon Desk. This opens the help center.
+
 ## Maintenance
 
-The file `evals/trigger-prompts.json` contains test prompts. Each prompt shows the skill that must start. Do a test with
-these prompts after you change a skill description.
+The file `evals/trigger-prompts.json` contains test prompts. Each prompt shows the skill that must start. The
+`environment_routing` prompts show the connection that Claude must use. Do a test with these prompts after you change a
+skill.
+
+A GitHub Action makes sure that each tool name in the skills is in the Solvimon documentation. To do this check on your
+computer, use this command:
+
+```bash
+python3 .github/scripts/check_tool_names.py
+```
 
 ## Links
 
 - [Documentation](https://docs.solvimon.com)
-- [Support](https://docs.solvimon.com/platform-guides/getting-started)
 - [Privacy policy](https://www.solvimon.com/legal/privacy)
 - [Terms](https://www.solvimon.com/legal/terms-conditions)
 

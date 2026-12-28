@@ -5,7 +5,8 @@ billing period with the meter's calculation, so don't pre-aggregate.
 
 ## Request
 
-`POST /v1/events/ingest` sends one event. `POST /v1/events/ingest-list` sends a batch, 50 at most by default. The API
+`POST /v1/events/ingest` sends one event. `POST /v1/events/ingest-list` sends a batch, up to the size on the
+rate limits page. The API
 key goes in the `X-API-KEY` header.
 
 ```json
@@ -39,7 +40,8 @@ key goes in the `X-API-KEY` header.
 5. Send outside the user's request path, for example from a queue, so billing can't slow down the product.
 6. Alert on events that stay undelivered. Usage that arrives after the invoice is final is not on that invoice.
 
-Default limits are 10,000 events per second in live and 1,000 in test, per platform. Batched events each count.
+Live and test have separate limits per platform, and each event in a batch counts. Read the current figures on the
+[rate limits page](https://docs.solvimon.com/platform-guides/for-developers/rate-limits).
 
 ## What a success response doesn't tell you
 

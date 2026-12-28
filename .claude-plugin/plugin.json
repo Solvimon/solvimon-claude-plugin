@@ -2,12 +2,13 @@
   "name": "solvimon",
   "displayName": "Solvimon",
   "version": "0.2.0",
-  "description": "Usage-based billing, metering and quote-to-cash for SaaS and AI companies. For finance: review the billing run, explain an invoice, look up what a customer owes, answer revenue, MRR and ARR questions, export finance reports. For sales: draft quotes (CPQ), import a signed order form, prepare a renewal. For developers: design pricing, build and troubleshoot an integration, migrate from Stripe Billing. Run init to choose your platform and whether to work in live or the test sandbox. Changes start as drafts, and anything final asks for your confirmation first.",
+  "description": "Usage-based billing, metering and quote-to-cash for SaaS and AI companies. For finance: review the billing run, explain an invoice, look up what a customer owes, answer revenue, MRR and ARR questions, export finance reports. For sales: draft quotes (CPQ), import a signed order form, prepare a renewal. For developers: design pricing, build and troubleshoot an integration, migrate from Stripe Billing. Run /solvimon:setup to choose your platform and whether to work in live or the test sandbox. New quotes, customers and subscriptions start as drafts. Sending, signing and activating are done in Solvimon Desk.",
   "author": {
     "name": "Solvimon",
     "url": "https://solvimon.com"
   },
   "homepage": "https://solvimon.com",
+  "icon": "./assets/icon.png",
   "license": "MIT",
   "keywords": [
     "usage-based billing",
@@ -34,7 +35,7 @@
     "renewals"
   ],
   "documentationUrl": "https://docs.solvimon.com",
-  "supportUrl": "https://docs.solvimon.com/platform-guides/getting-started",
+  "supportUrl": "https://docs.solvimon.com/platform-guides/getting-started#need-more-help",
   "privacyPolicyUrl": "https://www.solvimon.com/legal/privacy",
   "termsOfServiceUrl": "https://www.solvimon.com/legal/terms-conditions",
   "repository": "https://github.com/solvimon/solvimon-claude-plugin"

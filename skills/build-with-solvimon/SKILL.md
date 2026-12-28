@@ -5,12 +5,24 @@ description: Guide a developer building, changing or reviewing a Solvimon integr
 
 # Build with Solvimon
 
-Read the reference for the task before writing code or naming an endpoint or field. Don't work from memory.
+Read the page for the task before writing code or naming an endpoint or field.
+
+The documentation is the source for endpoints, fields, statuses and limits. This skill doesn't copy them, so look them
+up every time, in this order:
+
+1. The page named in step 1. For plain text, add `.md` to an address that has no extension.
+2. `search_docs`, when Solvimon is connected. It also works when Claude can't open web pages.
+3. The `solvimon` docs skill when it is installed, or [the same guide](https://docs.solvimon.com/.well-known/agent-skills/solvimon/SKILL.md) on
+   the docs site.
+
+When none of these can be read, say so and mark what you couldn't check. Never fill in an endpoint, field or status from
+memory. The rules in step 2 below always apply.
 
 ## Before you start
 
-Build against the test environment. When Solvimon is connected, `get_solvimon_account` must show a `base_url` with
-`test.` in it before you create anything. Solvimon doesn't have to be connected to write code.
+Build against the test environment. Create things only on the `solvimon-test` server; `solvimon` is live and has tools
+with the same names. `get_solvimon_account` on `solvimon-test` must show a `base_url` with `test.` in it first. Solvimon
+doesn't have to be connected to write code.
 
 - Sandbox API: `https://test.api.solvimon.com/v1`. The live address and key are separate; take the live address from
   Solvimon Desk or the user.
@@ -26,15 +38,15 @@ conventions.
 |---|---|---|
 | Sending usage | `POST /v1/events/ingest` | [references/events.md](references/events.md) |
 | Reacting to invoices, payments, quotes | Webhooks | [references/webhooks.md](references/webhooks.md) |
-| Customers and subscriptions | `POST /v1/customers`, then `POST /v1/pricing-plan-subscriptions/init` | [references/api.md](references/api.md) |
+| Customers and subscriptions | `POST /v1/customers`, then `POST /v1/pricing-plan-subscriptions/init` | [Customers](https://docs.solvimon.com/api-docs/configuration-api/customers/llms.txt), [Subscriptions](https://docs.solvimon.com/api-docs/configuration-api/pricing-plan-subscriptions/llms.txt) |
 | Self-serve signup | A hosted checkout link (`create_checkout_link` in test) or the SDK's checkout screen | [Frontend SDK](https://docs.solvimon.com/sdk/frontend-components/quickstart) |
 | Invoices and payment methods inside the app | The SDK, `@solvimon/solvimon-web`, with a portal object the backend creates | [Using the SDKs](https://docs.solvimon.com/platform-guides/getting-started/onboarding-and-tutorials/using-solvimon-sdks) |
 | Feature access and limits | `GET /v1/customers/{idOrReference}/entitlements` | [Entitlements](https://docs.solvimon.com/platform-guides/products-and-pricing/features-entitlements/entitlements) |
-| Meters, products and plans | design-pricing first, then the API or the test server's tools | [references/api.md](references/api.md) |
-| Statuses, types and id prefixes | | [references/lifecycles.md](references/lifecycles.md) |
+| Meters, products and plans | design-pricing first, then the API or the test server's tools | [Meters](https://docs.solvimon.com/api-docs/configuration-api/meters/llms.txt), [Product items](https://docs.solvimon.com/api-docs/configuration-api/product-items/llms.txt), [Plan versions](https://docs.solvimon.com/api-docs/configuration-api/pricing-plan-versions/llms.txt) |
+| Anything that depends on a status | | [Subscription lifecycle](https://docs.solvimon.com/platform-guides/customers-and-billing/subscriptions/subscription-lifecycle), [Invoice lifecycle](https://docs.solvimon.com/platform-guides/invoicing/invoices/invoice-lifecycle) |
 
-For anything else, use `search_docs` or the index at https://docs.solvimon.com/llms.txt. Adding `.md` to a docs address
-gives plain text.
+A link that ends in `llms.txt` lists the pages for each endpoint. For anything else, use `search_docs` or the index at
+https://docs.solvimon.com/llms.txt.
 
 ## 2. Rules that prevent billing mistakes
 
