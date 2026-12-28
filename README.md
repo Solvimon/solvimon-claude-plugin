@@ -107,12 +107,10 @@ The file `evals/trigger-prompts.json` contains test prompts. Each prompt shows t
 `environment_routing` prompts show the connection that Claude must use. Do a test with these prompts after you change a
 skill.
 
-A GitHub Action makes sure that each tool name in the skills is in the Solvimon documentation. To do this check on your
-computer, use this command:
+Also make sure that each tool name in the skills is in the
+[Solvimon tool reference](https://docs.solvimon.com/mcp-server/tools/llms.txt).
 
-```bash
-python3 .github/scripts/check_tool_names.py
-```
+Do not add scripts to this repository. The Claude plugin directory refuses them.
 
 ## Links
 

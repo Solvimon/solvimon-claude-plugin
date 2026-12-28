@@ -26,8 +26,10 @@ doesn't have to be connected to write code.
 
 - Sandbox API: `https://test.api.solvimon.com/v1`. The live address and key are separate; take the live address from
   Solvimon Desk or the user.
-- The key goes in the `X-API-KEY` header and is read from an environment variable on the server. Never put it in code,
-  in browser code or in the chat. If the user pastes one, tell them to replace it.
+- The user's own application sends its API key in the `X-API-KEY` header, from the secret store it already uses. You
+  never need the key: don't ask for it, look for it or read it, and don't call the API with it yourself. In examples,
+  write `YOUR_API_KEY`. Never put a real key in code, in browser code or in the chat. If the user pastes one, tell them
+  to replace it.
 
 When there is a project open, look at its language, framework, existing billing code and queue first, and follow its
 conventions.
