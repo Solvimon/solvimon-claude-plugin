@@ -1,6 +1,6 @@
 ---
 name: revenue-and-exports
-description: Answer revenue questions from Solvimon's analytics (revenue by product, plan, currency or month, invoiced MRR and ARR, churn, expansion and customer movement, usage-based revenue, deferred and recognised revenue) and produce finance exports (invoice lines, tax, revenue recognition, e-invoicing, metering) as a file. Use when the user asks how revenue, MRR or ARR developed, which products or customers drive revenue, or wants a finance report or export file for a period.
+description: Answer company-wide revenue questions from Solvimon's analytics (revenue by product, plan, currency or month, invoiced MRR and ARR, churn, expansion, usage-based revenue, deferred and recognised revenue) and produce finance exports (invoice lines, tax, revenue recognition, e-invoicing, metering) as a file. Use when the user asks how revenue, MRR or ARR developed, which products or customers drive revenue, or wants a finance report or export for a period. For the health of the current billing run, use billing-run-review.
 ---
 
 # Revenue and exports
@@ -11,6 +11,19 @@ Two tools, for two kinds of question:
 
 - **A number or a trend** ("how did revenue develop this year?"): `analytics`, which returns aggregated rows.
 - **A file** ("give me September's invoice lines"): `get_reports`, which returns a link to the file, not rows.
+
+## Before you start
+
+Use the platform and environment settled in this conversation. When they aren't settled, work in live: call
+`get_solvimon_account` once on the live server (`solvimon`). Use the sandbox server (`solvimon-test`) only when the user
+says test or sandbox, and say so when an answer comes from it. Both servers have tools with the same names, so keep
+every call on the server you chose. When that server isn't connected, say so and ask; never fall back to the other one.
+
+If the account call lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never
+carry over between live and test: look the record up again by name or reference. Don't run the full `setup` skill for a
+single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
 ## 1. Numbers with analytics
 

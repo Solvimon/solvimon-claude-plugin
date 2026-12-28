@@ -3,6 +3,10 @@
     "solvimon": {
       "type": "http",
       "url": "https://mcp.solvimon.com"
+    },
+    "solvimon-test": {
+      "type": "http",
+      "url": "https://test.mcp.solvimon.com"
     }
   }
 }

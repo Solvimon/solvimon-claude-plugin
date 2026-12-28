@@ -1,6 +1,6 @@
 ---
 name: usage-and-credits
-description: Check a Solvimon customer's metered usage against their usage limits, their prepaid credit or wallet balance, the grants behind it and whether auto top-up will fire. Use when the user asks whether a customer is near or over a cap or quota, which customers crossed a threshold, how many credits a customer has left, why credits dropped or expired, or whether a wallet will top up.
+description: Check a Solvimon customer's metered usage against their usage limits, their prepaid credit or wallet balance, the grants behind it and whether auto top-up will fire. Use when the user asks whether a customer is near or over a cap, which customers crossed a threshold or run low on credits, how many credits are left, why credits dropped or expired, or whether a wallet will top up.
 ---
 
 # Check usage and credits
@@ -9,6 +9,19 @@ The user's own instructions come first: answer the question they asked, and only
 
 This workflow only reads. It never changes a limit, grants credits or tops up a wallet. When the user wants a change
 (raise a limit, give goodwill credits, fix an auto top-up), say it is done in Solvimon Desk and give the link.
+
+## Before you start
+
+Use the platform and environment settled in this conversation. When they aren't settled, work in live: call
+`get_solvimon_account` once on the live server (`solvimon`). Use the sandbox server (`solvimon-test`) only when the user
+says test or sandbox, and say so when an answer comes from it. Both servers have tools with the same names, so keep
+every call on the server you chose. When that server isn't connected, say so and ask; never fall back to the other one.
+
+If the account call lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never
+carry over between live and test: look the record up again by name or reference. Don't run the full `setup` skill for a
+single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
 ## 1. Find the customer
 

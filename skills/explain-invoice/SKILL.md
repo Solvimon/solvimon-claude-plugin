@@ -1,6 +1,6 @@
 ---
 name: explain-invoice
-description: Explain a Solvimon invoice line by line (usage-based charges, tiers, fees, credits and discounts), trace metered usage to the invoice it was billed on, find who changed a subscription, customer or invoice and when, and check whether an invoice email or reminder went out. Use when the user asks why an invoice or bill is higher or lower than expected, why usage is missing from an invoice, who changed something, or whether a customer was sent an invoice or reminder.
+description: Explain why a Solvimon invoice is what it is, line by line (usage charges, tiers, fees, credits, discounts), trace usage to the invoice it was billed on, find who changed a subscription, customer or invoice, and check whether an invoice email or reminder went out. Use when the user asks why a bill is higher or lower than expected, why usage is missing from it, who changed something, or whether a customer was sent it. To only look up what is open or paid, use customer-billing. For a failing integration or webhook, use troubleshoot-solvimon.
 ---
 
 # Explain an invoice
@@ -9,6 +9,19 @@ The user's own instructions come first: answer the question they asked, and only
 
 This workflow only reads. It never credits, resends or changes an invoice. When the user wants a change, say it is done
 in Solvimon Desk and give the link.
+
+## Before you start
+
+Use the platform and environment settled in this conversation. When they aren't settled, work in live: call
+`get_solvimon_account` once on the live server (`solvimon`). Use the sandbox server (`solvimon-test`) only when the user
+says test or sandbox, and say so when an answer comes from it. Both servers have tools with the same names, so keep
+every call on the server you chose. When that server isn't connected, say so and ask; never fall back to the other one.
+
+If the account call lists several platforms, ask which one and pass its id as `platform_id` on every call. Ids never
+carry over between live and test: look the record up again by name or reference. Don't run the full `setup` skill for a
+single question.
+
+For how a Solvimon feature works in general, use `search_docs` and link the page. It says nothing about this account.
 
 ## 1. Find the invoice
 
